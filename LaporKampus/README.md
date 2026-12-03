@@ -1,4 +1,4 @@
-# Tugas Praktikum  1 - Pengembangan Aplikasi Mobile
+# Tugas - Pengembangan Aplikasi Mobile
 
 Proyek aplikasi LaporKampus berbasis Kotlin Multiplatform (KMP) dan Compose Multiplatform 
 menggunakan mekanisme expect dan actual untuk menampilkan sapaan, NIM, serta informasi platform perangkat yang dipakai.
