@@ -2,11 +2,12 @@ package id.ac.itera.laporkampus.data
 
 import id.ac.itera.laporkampus.model.Laporan
 import id.ac.itera.laporkampus.model.StatusLaporan
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 
-class SumberLaporanPalsu(
-    private val simulasiGagal: Boolean = false
-) : SumberLaporan {
+class SumberLaporanPalsu : SumberLaporan {
 
     private val daftarLaporan = listOf(
         Laporan(
@@ -33,15 +34,12 @@ class SumberLaporanPalsu(
     )
 
     override suspend fun ambilSemua(): List<Laporan> {
-        delay(800) // Simulasi jeda jaringan 800 ms
-        if (simulasiGagal) {
-            throw RuntimeException("Gagal terhubung ke server LaporKampus")
-        }
+        delay(800)
         return daftarLaporan
     }
 
-    override suspend fun cariById(id: Int): Laporan? {
-        delay(500) // Simulasi jeda pencarian detail 500 ms
-        return daftarLaporan.find { it.id == id }
+    override suspend fun muatDetail(id: Int): Laporan? = withContext(Dispatchers.IO) {
+        delay(500)
+        daftarLaporan.find { it.id == id }
     }
 }
