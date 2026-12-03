@@ -5,6 +5,8 @@ import id.ac.itera.laporkampus.model.StatusLaporan
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.withContext
 
 class SumberLaporanPalsu : SumberLaporan {
@@ -41,5 +43,17 @@ class SumberLaporanPalsu : SumberLaporan {
     override suspend fun muatDetail(id: Int): Laporan? = withContext(Dispatchers.IO) {
         delay(500)
         daftarLaporan.find { it.id == id }
+    }
+
+    override fun pantau(id: Int): Flow<Laporan> = flow {
+        val dasar = daftarLaporan.find { it.id == id } ?: return@flow
+
+        emit(dasar.copy(status = StatusLaporan.Baru))
+        delay(1000)
+
+        emit(dasar.copy(status = StatusLaporan.Diproses("Pak Joko")))
+        delay(1000)
+
+        emit(dasar.copy(status = StatusLaporan.Selesai("Sudah diperbaiki")))
     }
 }
