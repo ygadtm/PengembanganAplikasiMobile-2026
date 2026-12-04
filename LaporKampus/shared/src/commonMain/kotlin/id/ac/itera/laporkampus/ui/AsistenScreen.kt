@@ -18,11 +18,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import id.ac.itera.laporkampus.ai.AsistenLaporan
 import id.ac.itera.laporkampus.ai.AsistenPalsu
 
 @Composable
 fun AsistenScreen(
-    vm: AsistenViewModel = viewModel { AsistenViewModel(AsistenPalsu()) }
+    asisten: AsistenLaporan = AsistenPalsu(),
+    vm: AsistenViewModel = viewModel { AsistenViewModel(asisten) }
 ) {
     val state by vm.ui.collectAsState()
     var deskripsi by remember { mutableStateOf("") }

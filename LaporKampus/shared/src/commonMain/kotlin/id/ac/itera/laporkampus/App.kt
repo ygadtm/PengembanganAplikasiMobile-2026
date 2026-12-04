@@ -28,6 +28,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import id.ac.itera.laporkampus.ai.AsistenGemini
 import id.ac.itera.laporkampus.data.DriverFactory
 import id.ac.itera.laporkampus.data.LaporanApi
 import id.ac.itera.laporkampus.data.SumberLaporanJaringan
@@ -61,7 +62,7 @@ private val DAFTAR_TAB = listOf(
 
 @Composable
 @Preview
-fun App(driverFactory: DriverFactory) {
+fun App(driverFactory: DriverFactory, geminiApiKey: String = "") {
     val nav = rememberNavController()
     val db = remember { LaporKampusDb(driverFactory.createDriver()) }
     val sumber = remember { SumberLaporanJaringan(LaporanApi(buatClient())) }
@@ -129,7 +130,7 @@ fun App(driverFactory: DriverFactory) {
                     }
                 }
                 composable<RuteAsisten> {
-                    AsistenScreen()
+                    AsistenScreen(asisten = AsistenGemini(buatClient(), geminiApiKey))
                 }
                 composable<RuteProfil> {
                     ProfileScreen()

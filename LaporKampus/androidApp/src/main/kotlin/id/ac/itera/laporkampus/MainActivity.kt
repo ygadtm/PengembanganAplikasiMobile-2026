@@ -12,7 +12,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            App(DriverFactory(applicationContext))
+            App(DriverFactory(applicationContext), BuildConfig.GEMINI_API_KEY)
         }
     }
 }
