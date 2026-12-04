@@ -3,6 +3,7 @@ package id.ac.itera.laporkampus.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -37,6 +38,15 @@ fun FormLaporan() {
             value = deskripsi,
             onValueChange = { deskripsi = it }
         )
+        OutlinedButton(
+            onClick = {
+                judul = ""
+                lokasi = ""
+                deskripsi = ""
+            }
+        ) {
+            Text("Kosongkan")
+        }
         Text("Pratinjau: $judul di $lokasi — $deskripsi")
     }
 }
