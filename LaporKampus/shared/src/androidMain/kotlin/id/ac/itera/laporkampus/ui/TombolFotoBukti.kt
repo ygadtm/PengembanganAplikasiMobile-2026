@@ -1,7 +1,6 @@
 package id.ac.itera.laporkampus.ui
 
 import android.Manifest
-import android.graphics.Bitmap
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.Button
@@ -13,11 +12,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 
 @Composable
-fun TombolFoto(onFoto: (Bitmap?) -> Unit) {
+actual fun TombolFotoBukti(onAdaFoto: (Boolean) -> Unit) {
     var ditolak by remember { mutableStateOf(false) }
     val kamera = rememberLauncherForActivityResult(
         ActivityResultContracts.TakePicturePreview()
-    ) { onFoto(it) }
+    ) { hasil ->
+        onAdaFoto(hasil != null)
+    }
     val izin = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { boleh ->

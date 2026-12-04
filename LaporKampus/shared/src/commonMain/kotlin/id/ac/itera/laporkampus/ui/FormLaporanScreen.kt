@@ -39,6 +39,7 @@ fun FormLaporanScreen(
             )
         }
         KolomTeks("Lokasi", state.lokasi, vm::ubahLokasi)
+        TombolFotoBukti(onAdaFoto = {})
         Button(
             onClick = vm::kirim,
             enabled = state.bisaKirim
