@@ -15,30 +15,34 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import id.ac.itera.laporkampus.data.PenyimpananLaporan
+import id.ac.itera.laporkampus.data.LaporanApi
+import id.ac.itera.laporkampus.data.SumberLaporanJaringan
+import id.ac.itera.laporkampus.data.buatClient
 import id.ac.itera.laporkampus.nav.RuteAsisten
 import id.ac.itera.laporkampus.nav.RuteBeranda
 import id.ac.itera.laporkampus.nav.RuteDetail
 import id.ac.itera.laporkampus.nav.RuteForm
 import id.ac.itera.laporkampus.nav.RuteProfil
+import id.ac.itera.laporkampus.nav.pindahTab
 import id.ac.itera.laporkampus.ui.AsistenScreen
+import id.ac.itera.laporkampus.ui.DaftarScreen
+import id.ac.itera.laporkampus.ui.DaftarViewModel
 import id.ac.itera.laporkampus.ui.FormLaporanScreen
-import id.ac.itera.laporkampus.ui.LayarDaftar
 import id.ac.itera.laporkampus.ui.LayarDetail
 import id.ac.itera.laporkampus.ui.ProfileScreen
-import id.ac.itera.laporkampus.nav.pindahTab
 
 private data class ItemTab(
     val label: String,
@@ -56,7 +60,7 @@ private val DAFTAR_TAB = listOf(
 @Preview
 fun App() {
     val nav = rememberNavController()
-    val daftarLaporan by PenyimpananLaporan.daftar.collectAsState()
+    val sumber = remember { SumberLaporanJaringan(LaporanApi(buatClient())) }
     val entry by nav.currentBackStackEntryAsState()
 
     MaterialTheme {
@@ -88,8 +92,9 @@ fun App() {
                         }
                     ) { paddingBeranda ->
                         Column(modifier = Modifier.padding(paddingBeranda)) {
-                            LayarDaftar(
-                                semua = daftarLaporan,
+                            val vm = viewModel { DaftarViewModel(sumber) }
+                            DaftarScreen(
+                                vm = vm,
                                 bukaDetail = { id -> nav.navigate(RuteDetail(id)) }
                             )
                         }
