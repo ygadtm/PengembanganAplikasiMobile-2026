@@ -13,10 +13,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import id.ac.itera.laporkampus.model.Laporan
 import id.ac.itera.laporkampus.model.StatusLaporan
-import id.ac.itera.laporkampus.model.ringkas
 
 @Composable
-fun LayarDaftar(semua: List<Laporan>) {
+fun LayarDaftar(
+    semua: List<Laporan>,
+    bukaDetail: (Int) -> Unit = {}
+) {
     val laporanAktif = semua
         .filter { it.status !is StatusLaporan.Selesai }
         .sortedByDescending { it.id }
@@ -34,7 +36,7 @@ fun LayarDaftar(semua: List<Laporan>) {
         }
         items(laporanAktif, key = { it.id }) { laporan ->
             KartuLaporan(laporan) { terpilih ->
-                println("Dipilih: ${terpilih.ringkas()}")
+                bukaDetail(terpilih.id)
             }
         }
     }
