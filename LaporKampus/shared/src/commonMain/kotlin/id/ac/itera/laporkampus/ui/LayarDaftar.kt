@@ -11,7 +11,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import id.ac.itera.laporkampus.model.Laporan
-
+import id.ac.itera.laporkampus.model.ringkas
 @Composable
 fun LayarDaftar(semua: List<Laporan>) {
     Column(
@@ -20,6 +20,19 @@ fun LayarDaftar(semua: List<Laporan>) {
     ) {
         Text("LaporKampus", fontSize = 28.sp)
         Text("${semua.size} laporan aktif", color = Color.Gray)
-        semua.take(3).forEach { KartuLaporan(it) }
+
+        semua.getOrNull(0)?.let { laporan ->
+            KartuLaporan(laporan)
+        }
+
+        semua.getOrNull(1)?.let { laporan ->
+            KartuLaporan(laporan, ringkas = true)
+        }
+
+        semua.getOrNull(2)?.let { laporan ->
+            KartuLaporan(laporan, ringkas = false) { terpilih ->
+                println("Kartu diklik: ${terpilih.ringkas()}")
+            }
+        }
     }
 }

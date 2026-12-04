@@ -16,15 +16,26 @@ import androidx.compose.ui.unit.dp
 import id.ac.itera.laporkampus.model.Laporan
 
 @Composable
-fun KartuLaporan(laporan: Laporan) {
-    Card(elevation = CardDefaults.cardElevation(2.dp)) {
+fun KartuLaporan(
+    laporan: Laporan,
+    ringkas: Boolean = false,
+    onKlik: (Laporan) -> Unit = {}
+) {
+    Card(
+        onClick = { onKlik(laporan) },
+        elevation = CardDefaults.cardElevation(2.dp)
+    ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(if (ringkas) 10.dp else 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(Modifier.weight(1f)) {
                 Text(laporan.judul, fontWeight = FontWeight.Bold)
-                Text(laporan.lokasi, color = Color.Gray)
+                if (!ringkas) {
+                    Text(laporan.lokasi, color = Color.Gray)
+                }
             }
             LabelStatus(laporan.status)
         }
