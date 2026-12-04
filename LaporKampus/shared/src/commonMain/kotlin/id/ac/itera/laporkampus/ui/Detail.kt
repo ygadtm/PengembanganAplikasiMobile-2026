@@ -18,8 +18,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.compose.viewModel
 import id.ac.itera.laporkampus.data.PenyimpananLaporan
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
 import id.ac.itera.laporkampus.model.Laporan
 import id.ac.itera.laporkampus.model.StatusLaporan
 import kotlinx.coroutines.flow.SharingStarted
@@ -61,7 +62,7 @@ class DetailViewModel(private val id: Int) : ViewModel() {
 fun LayarDetail(
     id: Int,
     kembali: () -> Unit,
-    vm: DetailViewModel = viewModel(key = "detail-$id") { DetailViewModel(id) }
+    vm: DetailViewModel = koinViewModel(key = "detail-$id") { parametersOf(id) }
 ) {
     val state by vm.uiState.collectAsState()
 

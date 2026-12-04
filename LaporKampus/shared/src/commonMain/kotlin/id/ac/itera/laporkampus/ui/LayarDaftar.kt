@@ -21,10 +21,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import id.ac.itera.laporkampus.model.Laporan
 import id.ac.itera.laporkampus.model.StatusLaporan
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun DaftarScreen(
-    vm: DaftarViewModel,
+    vm: DaftarViewModel = koinViewModel(),
     bukaDetail: (Int) -> Unit
 ) {
     val state by vm.uiState.collectAsState()
