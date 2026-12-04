@@ -9,51 +9,21 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.withContext
 
-class SumberLaporanPalsu : SumberLaporan {
+class SumberLaporanPalsu : Sumber<Laporan> {
+    private val daftar = MutableStateFlow(contoh)
 
-    private val daftarLaporan = listOf(
-        Laporan(
-            id = 1,
-            judul = "Proyektor mati",
-            lokasi = "GKU 1 R201",
-            fotoUrl = "https://itera.ac.id/foto/proyektor.jpg",
-            status = StatusLaporan.Diproses("Pak Joko")
-        ),
-        Laporan(
-            id = 2,
-            judul = "AC tidak dingin",
-            lokasi = "Labtek 2 R104",
-            fotoUrl = null,
-            status = StatusLaporan.Baru
-        ),
-        Laporan(
-            id = 3,
-            judul = "Kran air bocor",
-            lokasi = "Gedung E Lt. 1",
-            fotoUrl = "https://itera.ac.id/foto/kran.jpg",
-            status = StatusLaporan.Selesai("Sudah diganti klep baru")
-        )
-    )
-
-    override suspend fun ambilSemua(): List<Laporan> {
-        delay(800)
-        return daftarLaporan
-    }
-
-    override suspend fun muatDetail(id: Int): Laporan? = withContext(Dispatchers.IO) {
+    override suspend fun semua(): List<Laporan> {
         delay(500)
-        daftarLaporan.find { it.id == id }
+        return daftar.value
     }
 
-    override fun pantau(id: Int): Flow<Laporan> = flow {
-        val dasar = daftarLaporan.find { it.id == id } ?: return@flow
+    override suspend fun ambil(id: Int) = daftar.value.first { it.id == id }
 
-        emit(dasar.copy(status = StatusLaporan.Baru))
-        delay(1000)
+    override fun pantau(id: Int) = daftar.map { semua -> semua.first { it.id == id } }
 
-        emit(dasar.copy(status = StatusLaporan.Diproses("Pak Joko")))
-        delay(1000)
-
-        emit(dasar.copy(status = StatusLaporan.Selesai("Sudah diperbaiki")))
+    override suspend fun kirim(baru: Laporan): Laporan {
+        val tersimpan = baru.copy(id = daftar.value.size + 1)
+        daftar.update { it + tersimpan }
+        return tersimpan
     }
 }
