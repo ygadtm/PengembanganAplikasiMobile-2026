@@ -34,6 +34,7 @@ fun DaftarScreen(
             DaftarUiState.Memuat -> CircularProgressIndicator()
             is DaftarUiState.Berhasil -> LayarDaftar(s.laporan, bukaDetail)
             is DaftarUiState.Gagal -> PesanGagal(s.pesan, vm::muat)
+            DaftarUiState.Kosong -> Text("Belum ada laporan")
         }
     }
 }
