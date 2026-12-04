@@ -28,9 +28,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import id.ac.itera.laporkampus.data.DriverFactory
 import id.ac.itera.laporkampus.data.LaporanApi
 import id.ac.itera.laporkampus.data.SumberLaporanJaringan
 import id.ac.itera.laporkampus.data.buatClient
+import id.ac.itera.laporkampus.db.LaporKampusDb
 import id.ac.itera.laporkampus.nav.RuteAsisten
 import id.ac.itera.laporkampus.nav.RuteBeranda
 import id.ac.itera.laporkampus.nav.RuteDetail
@@ -59,8 +61,9 @@ private val DAFTAR_TAB = listOf(
 
 @Composable
 @Preview
-fun App() {
+fun App(driverFactory: DriverFactory) {
     val nav = rememberNavController()
+    val db = remember { LaporKampusDb(driverFactory.createDriver()) }
     val sumber = remember { SumberLaporanJaringan(LaporanApi(buatClient())) }
     val entry by nav.currentBackStackEntryAsState()
 
@@ -118,7 +121,7 @@ fun App() {
                         ) {
                             Text("← Kembali ke Daftar")
                         }
-                        val vm = viewModel { FormLaporanViewModel(sumber) }
+                        val vm = viewModel { FormLaporanViewModel(sumber, db.drafQueries) }
                         FormLaporanScreen(
                             selesai = { nav.popBackStack() },
                             vm = vm
