@@ -9,7 +9,7 @@ import io.ktor.http.ContentType
 import io.ktor.http.contentType
 
 // Ganti dengan alamat server / MockAPI kelompok tanpa garis miring di akhir
-const val BASE_URL = "https://675000000000000000000000.mockapi.io/api/v1"
+const val BASE_URL = "http://127.0.0.1:8080"
 
 class LaporanApi(private val client: HttpClient) {
     suspend fun semua(): List<LaporanDto> =

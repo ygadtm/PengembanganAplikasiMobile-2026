@@ -1,16 +1,13 @@
 package id.ac.itera.laporkampus.data
 
 import id.ac.itera.laporkampus.model.Laporan
-import id.ac.itera.laporkampus.model.StatusLaporan
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
 
 class SumberLaporanPalsu : Sumber<Laporan> {
-    private val daftar = MutableStateFlow(contoh)
+    private val daftar = MutableStateFlow(emptyList<Laporan>())
 
     override suspend fun semua(): List<Laporan> {
         delay(500)
