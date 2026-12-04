@@ -1,9 +1,10 @@
 package id.ac.itera.laporkampus.ui
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -20,13 +21,18 @@ fun LayarDaftar(semua: List<Laporan>) {
         .filter { it.status !is StatusLaporan.Selesai }
         .sortedByDescending { it.id }
 
-    Column(
-        modifier = Modifier.fillMaxSize().padding(16.dp),
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text("LaporKampus", fontSize = 28.sp)
-        Text("${laporanAktif.size} laporan aktif", color = Color.Gray)
-        laporanAktif.forEach { laporan ->
+        item {
+            Text("LaporKampus", fontSize = 28.sp)
+        }
+        item {
+            Text("${laporanAktif.size} laporan aktif", color = Color.Gray)
+        }
+        items(laporanAktif, key = { it.id }) { laporan ->
             KartuLaporan(laporan) { terpilih ->
                 println("Dipilih: ${terpilih.ringkas()}")
             }
