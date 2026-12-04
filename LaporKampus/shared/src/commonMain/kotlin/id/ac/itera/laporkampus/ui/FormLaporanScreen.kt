@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -23,6 +24,13 @@ fun FormLaporanScreen(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         KolomTeks("Judul", state.judul, vm::ubahJudul)
+        state.galatJudul?.let { pesanGalat ->
+            Text(
+                text = pesanGalat,
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodySmall
+            )
+        }
         KolomTeks("Lokasi", state.lokasi, vm::ubahLokasi)
         Button(
             onClick = vm::kirim,
