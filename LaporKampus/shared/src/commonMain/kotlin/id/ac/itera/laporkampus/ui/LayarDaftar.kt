@@ -11,27 +11,24 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import id.ac.itera.laporkampus.model.Laporan
+import id.ac.itera.laporkampus.model.StatusLaporan
 import id.ac.itera.laporkampus.model.ringkas
+
 @Composable
 fun LayarDaftar(semua: List<Laporan>) {
+    val laporanAktif = semua
+        .filter { it.status !is StatusLaporan.Selesai }
+        .sortedByDescending { it.id }
+
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text("LaporKampus", fontSize = 28.sp)
-        Text("${semua.size} laporan aktif", color = Color.Gray)
-
-        semua.getOrNull(0)?.let { laporan ->
-            KartuLaporan(laporan)
-        }
-
-        semua.getOrNull(1)?.let { laporan ->
-            KartuLaporan(laporan, ringkas = true)
-        }
-
-        semua.getOrNull(2)?.let { laporan ->
-            KartuLaporan(laporan, ringkas = false) { terpilih ->
-                println("Kartu diklik: ${terpilih.ringkas()}")
+        Text("${laporanAktif.size} laporan aktif", color = Color.Gray)
+        laporanAktif.forEach { laporan ->
+            KartuLaporan(laporan) { terpilih ->
+                println("Dipilih: ${terpilih.ringkas()}")
             }
         }
     }
