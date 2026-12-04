@@ -2,8 +2,15 @@ package id.ac.itera.laporkampus
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -11,10 +18,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import id.ac.itera.laporkampus.data.PenyimpananLaporan
@@ -29,60 +39,89 @@ import id.ac.itera.laporkampus.ui.LayarDaftar
 import id.ac.itera.laporkampus.ui.LayarDetail
 import id.ac.itera.laporkampus.ui.ProfileScreen
 
+private data class ItemTab(
+    val label: String,
+    val ikon: ImageVector,
+    val rute: Any
+)
+
+private val DAFTAR_TAB = listOf(
+    ItemTab("Beranda", Icons.Default.Home, RuteBeranda),
+    ItemTab("Asisten", Icons.Default.Star, RuteAsisten),
+    ItemTab("Profil", Icons.Default.Person, RuteProfil)
+)
+
 @Composable
 @Preview
 fun App() {
     val nav = rememberNavController()
     val daftarLaporan by PenyimpananLaporan.daftar.collectAsState()
+    val entry by nav.currentBackStackEntryAsState()
 
     MaterialTheme {
-        NavHost(
-            navController = nav,
-            startDestination = RuteBeranda
-        ) {
-            composable<RuteBeranda> {
-                Scaffold(
-                    floatingActionButton = {
-                        Button(onClick = { nav.navigate(RuteForm) }) {
-                            Text("+ Buat Laporan")
-                        }
-                    }
-                ) { innerPadding ->
-                    Column(modifier = Modifier.padding(innerPadding)) {
-                        LayarDaftar(
-                            semua = daftarLaporan,
-                            bukaDetail = { id -> nav.navigate(RuteDetail(id)) }
+        Scaffold(
+            bottomBar = {
+                NavigationBar {
+                    DAFTAR_TAB.forEach { tab ->
+                        NavigationBarItem(
+                            selected = entry?.destination?.hasRoute(tab.rute::class) == true,
+                            onClick = { nav.navigate(tab.rute) },
+                            icon = { Icon(tab.ikon, contentDescription = tab.label) },
+                            label = { Text(tab.label) }
                         )
                     }
                 }
             }
-
-            composable<RuteDetail> { entry ->
-                val rute: RuteDetail = entry.toRoute()
-                LayarDetail(
-                    id = rute.id,
-                    kembali = { nav.popBackStack() }
-                )
-            }
-
-            composable<RuteForm> {
-                Column {
-                    OutlinedButton(
-                        onClick = { nav.popBackStack() },
-                        modifier = Modifier.padding(start = 16.dp, top = 8.dp)
-                    ) {
-                        Text("← Kembali ke Daftar")
+        ) { innerPadding ->
+            NavHost(
+                navController = nav,
+                startDestination = RuteBeranda,
+                modifier = Modifier.padding(innerPadding)
+            ) {
+                composable<RuteBeranda> {
+                    Scaffold(
+                        floatingActionButton = {
+                            Button(onClick = { nav.navigate(RuteForm) }) {
+                                Text("+ Buat Laporan")
+                            }
+                        }
+                    ) { paddingBeranda ->
+                        Column(modifier = Modifier.padding(paddingBeranda)) {
+                            LayarDaftar(
+                                semua = daftarLaporan,
+                                bukaDetail = { id -> nav.navigate(RuteDetail(id)) }
+                            )
+                        }
                     }
-                    FormLaporanScreen(
-                        selesai = { nav.popBackStack() }
+                }
+
+                composable<RuteDetail> { entryDetail ->
+                    val rute: RuteDetail = entryDetail.toRoute()
+                    LayarDetail(
+                        id = rute.id,
+                        kembali = { nav.popBackStack() }
                     )
                 }
-            }
-            composable<RuteAsisten> {
-                AsistenScreen()
-            }
-            composable<RuteProfil> {
-                ProfileScreen()
+
+                composable<RuteForm> {
+                    Column {
+                        OutlinedButton(
+                            onClick = { nav.popBackStack() },
+                            modifier = Modifier.padding(start = 16.dp, top = 8.dp)
+                        ) {
+                            Text("← Kembali ke Daftar")
+                        }
+                        FormLaporanScreen(
+                            selesai = { nav.popBackStack() }
+                        )
+                    }
+                }
+                composable<RuteAsisten> {
+                    AsistenScreen()
+                }
+                composable<RuteProfil> {
+                    ProfileScreen()
+                }
             }
         }
     }
