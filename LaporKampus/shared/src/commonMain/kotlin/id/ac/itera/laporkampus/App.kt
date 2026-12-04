@@ -38,6 +38,7 @@ import id.ac.itera.laporkampus.ui.FormLaporanScreen
 import id.ac.itera.laporkampus.ui.LayarDaftar
 import id.ac.itera.laporkampus.ui.LayarDetail
 import id.ac.itera.laporkampus.ui.ProfileScreen
+import id.ac.itera.laporkampus.nav.pindahTab
 
 private data class ItemTab(
     val label: String,
@@ -65,7 +66,7 @@ fun App() {
                     DAFTAR_TAB.forEach { tab ->
                         NavigationBarItem(
                             selected = entry?.destination?.hasRoute(tab.rute::class) == true,
-                            onClick = { nav.navigate(tab.rute) },
+                            onClick = { pindahTab(nav, tab.rute) },
                             icon = { Icon(tab.ikon, contentDescription = tab.label) },
                             label = { Text(tab.label) }
                         )
