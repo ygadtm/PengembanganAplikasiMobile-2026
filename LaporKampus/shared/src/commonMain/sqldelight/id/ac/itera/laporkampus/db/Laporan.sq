@@ -7,12 +7,15 @@ CREATE TABLE laporanEntity (
     catatan TEXT
 );
 
-selectAll:
+semua:
 SELECT * FROM laporanEntity;
 
-insertLaporan:
+byId:
+SELECT * FROM laporanEntity WHERE id = ?;
+
+simpan:
 INSERT OR REPLACE INTO laporanEntity(id, judul, lokasi, status, petugas, catatan)
 VALUES (?, ?, ?, ?, ?, ?);
 
-deleteAll:
+hapusSemua:
 DELETE FROM laporanEntity;
