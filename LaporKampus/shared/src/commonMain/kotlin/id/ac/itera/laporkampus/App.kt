@@ -73,14 +73,14 @@ fun App() {
                     ) {
                         Text("← Kembali ke Daftar")
                     }
-                    FormLaporanScreen()
+                    FormLaporanScreen(
+                        selesai = { nav.popBackStack() }
+                    )
                 }
             }
-
             composable<RuteAsisten> {
                 AsistenScreen()
             }
-
             composable<RuteProfil> {
                 ProfileScreen()
             }

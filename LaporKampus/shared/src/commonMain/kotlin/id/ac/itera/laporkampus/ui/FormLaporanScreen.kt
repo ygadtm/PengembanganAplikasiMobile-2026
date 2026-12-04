@@ -7,6 +7,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -15,9 +16,16 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Composable
 fun FormLaporanScreen(
+    selesai: () -> Unit = {},
     vm: FormLaporanViewModel = viewModel { FormLaporanViewModel() }
 ) {
     val state by vm.uiState.collectAsState()
+
+    LaunchedEffect(state.pesan) {
+        if (state.pesan != null) {
+            selesai()
+        }
+    }
 
     Column(
         modifier = Modifier.padding(16.dp),
