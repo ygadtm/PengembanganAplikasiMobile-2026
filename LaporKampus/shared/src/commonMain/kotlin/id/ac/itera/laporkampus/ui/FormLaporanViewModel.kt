@@ -2,14 +2,16 @@ package id.ac.itera.laporkampus.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import id.ac.itera.laporkampus.data.PenyimpananLaporan
-import kotlinx.coroutines.delay
+import id.ac.itera.laporkampus.data.Sumber
+import id.ac.itera.laporkampus.data.pesanUntuk
+import id.ac.itera.laporkampus.model.Laporan
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-class FormLaporanViewModel : ViewModel() {
+class FormLaporanViewModel(private val sumber: Sumber<Laporan>) : ViewModel() {
     private val _uiState = MutableStateFlow(FormLaporanUiState())
     val uiState = _uiState.asStateFlow()
 
@@ -20,13 +22,27 @@ class FormLaporanViewModel : ViewModel() {
         _uiState.update { it.copy(lokasi = teks) }
 
     fun kirim() {
-        val saatIni = _uiState.value
-        if (!saatIni.bisaKirim) return
+        val s = _uiState.value
+        if (!s.bisaKirim) return
         viewModelScope.launch {
-            _uiState.update { it.copy(sedangMengirim = true) }
-            delay(800)
-            PenyimpananLaporan.tambah(saatIni.judul, saatIni.lokasi)
-            _uiState.value = FormLaporanUiState(pesan = "Laporan terkirim")
+            _uiState.update { it.copy(sedangMengirim = true, pesan = null) }
+            try {
+                sumber.kirim(s.keLaporan())
+                _uiState.value = FormLaporanUiState(pesan = "Laporan terkirim")
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _uiState.update {
+                    it.copy(sedangMengirim = false, pesan = pesanUntuk(e))
+                }
+            }
         }
     }
 }
+
+fun FormLaporanUiState.keLaporan() = Laporan(
+    id = 0,
+    judul = judul,
+    lokasi = lokasi,
+    fotoUrl = null
+)

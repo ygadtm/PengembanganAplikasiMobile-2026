@@ -41,6 +41,7 @@ import id.ac.itera.laporkampus.ui.AsistenScreen
 import id.ac.itera.laporkampus.ui.DaftarScreen
 import id.ac.itera.laporkampus.ui.DaftarViewModel
 import id.ac.itera.laporkampus.ui.FormLaporanScreen
+import id.ac.itera.laporkampus.ui.FormLaporanViewModel
 import id.ac.itera.laporkampus.ui.LayarDetail
 import id.ac.itera.laporkampus.ui.ProfileScreen
 
@@ -117,8 +118,10 @@ fun App() {
                         ) {
                             Text("← Kembali ke Daftar")
                         }
+                        val vm = viewModel { FormLaporanViewModel(sumber) }
                         FormLaporanScreen(
-                            selesai = { nav.popBackStack() }
+                            selesai = { nav.popBackStack() },
+                            vm = vm
                         )
                     }
                 }
