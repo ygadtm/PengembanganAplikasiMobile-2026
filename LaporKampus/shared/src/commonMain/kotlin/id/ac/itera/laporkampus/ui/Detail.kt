@@ -56,3 +56,73 @@ class DetailViewModel(private val id: Int) : ViewModel() {
         PenyimpananLaporan.ubahStatus(id, StatusLaporan.Selesai("Sudah diperbaiki"))
     }
 }
+
+@Composable
+fun LayarDetail(
+    id: Int,
+    kembali: () -> Unit,
+    vm: DetailViewModel = viewModel(key = "detail-$id") { DetailViewModel(id) }
+) {
+    val state by vm.uiState.collectAsState()
+
+    Column(
+        modifier = Modifier.padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        OutlinedButton(onClick = kembali) {
+            Text("← Kembali")
+        }
+
+        when (val s = state) {
+            is DetailUiState.Memuat -> {
+                CircularProgressIndicator()
+                Text("Memuat detail laporan #$id...")
+            }
+
+            is DetailUiState.TidakDitemukan -> {
+                Text(
+                    text = "Laporan tidak ditemukan",
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.error
+                )
+                Text("Data laporan dengan ID #$id tidak tersedia di penyimpanan.")
+            }
+
+            is DetailUiState.Ada -> {
+                val laporan = s.laporan
+                val teksStatus = when (laporan.status) {
+                    is StatusLaporan.Baru -> "Baru"
+                    is StatusLaporan.Diproses -> "Diproses"
+                    is StatusLaporan.Selesai -> "Selesai"
+                    is StatusLaporan.Ditolak -> "Ditolak"
+                }
+
+                Text(
+                    text = "Detail Laporan #${laporan.id}",
+                    style = MaterialTheme.typography.headlineSmall
+                )
+
+                Card(modifier = Modifier.fillMaxWidth()) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(laporan.judul, style = MaterialTheme.typography.titleMedium)
+                        Text("Lokasi: ${laporan.lokasi}")
+                        Text("Status: $teksStatus")
+                        Text("Lampiran foto: ${laporan.fotoUrl ?: "Tidak ada"}")
+                    }
+                }
+
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(onClick = vm::tandaiDiproses) {
+                        Text("Set Diproses")
+                    }
+                    OutlinedButton(onClick = vm::tandaiSelesai) {
+                        Text("Set Selesai")
+                    }
+                }
+            }
+        }
+    }
+}

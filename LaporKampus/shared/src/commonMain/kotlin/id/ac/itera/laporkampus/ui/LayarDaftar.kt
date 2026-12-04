@@ -34,6 +34,13 @@ fun LayarDaftar(
         item {
             Text("${laporanAktif.size} laporan aktif", color = Color.Gray)
         }
+        item {
+            androidx.compose.material3.OutlinedButton(
+                onClick = { bukaDetail(999) }
+            ) {
+                Text("Uji ID Tidak Ada (#999)")
+            }
+        }
         items(laporanAktif, key = { it.id }) { laporan ->
             KartuLaporan(laporan) { terpilih ->
                 bukaDetail(terpilih.id)
